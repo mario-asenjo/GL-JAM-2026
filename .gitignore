@@ -8,3 +8,5 @@ dist/
 *.pyxapp
 *.html
 !docs/**/*.html
+.agents/
+.claude/skills/

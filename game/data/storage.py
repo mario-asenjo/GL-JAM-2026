@@ -7,29 +7,60 @@ Las funciones aceptan `folder` para los tests (tests/test_storage.py). Fichero c
 """
 from __future__ import annotations
 
+import json
+from datetime import date
 from pathlib import Path
+
+from game import config as C
 
 
 def data_dir() -> Path:
-    raise NotImplementedError
+    import pyxel  # solo aqui: el resto del modulo se testea sin pyxel
+    return Path(pyxel.user_data_dir(C.SAVE_VENDOR, C.SAVE_APP))
+
+
+def _read(path: Path, default):
+    try:
+        v = json.loads(path.read_text(encoding="utf-8"))
+        return v if isinstance(v, type(default)) else default
+    except (OSError, ValueError):
+        return default
+
+
+def _write(path: Path, data) -> None:
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+        tmp.replace(path)  # escritura atomica: un cierre a medias no corrompe el fichero
+    except OSError:
+        pass
 
 
 def load_settings(folder: Path | None = None) -> dict:
-    raise NotImplementedError
+    s = _read((folder or data_dir()) / "settings.json", {})
+    return {k: s.get(k, v) if type(s.get(k, v)) is type(v) or isinstance(v, float) and isinstance(s.get(k), int)
+            else v for k, v in C.DEFAULT_SETTINGS.items()}
 
 
 def save_settings(settings: dict, folder: Path | None = None) -> None:
-    raise NotImplementedError
+    _write((folder or data_dir()) / "settings.json", settings)
 
 
 def load_highscores(folder: Path | None = None) -> list[dict]:
-    raise NotImplementedError
+    hs = _read((folder or data_dir()) / "highscores.json", [])
+    hs = [h for h in hs if isinstance(h, dict) and isinstance(h.get("score"), int) and isinstance(h.get("name"), str)]
+    return sorted(hs, key=lambda h: -h["score"])[:C.HIGHSCORE_SLOTS]
 
 
 def qualifies(score: int, scores: list[dict]) -> bool:
     """True si entra en el top HIGHSCORE_SLOTS."""
-    raise NotImplementedError
+    return len(scores) < C.HIGHSCORE_SLOTS or score > scores[-1]["score"]
 
 
 def add_highscore(name: str, score: int, level: int, folder: Path | None = None) -> list[dict]:
-    raise NotImplementedError
+    hs = load_highscores(folder)
+    hs.append({"name": name, "score": score, "level": level, "date": date.today().isoformat()})
+    hs = sorted(hs, key=lambda h: -h["score"])[:C.HIGHSCORE_SLOTS]  # sort estable: empate -> el antiguo primero
+    _write((folder or data_dir()) / "highscores.json", hs)
+    return hs
