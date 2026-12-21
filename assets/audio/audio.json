@@ -1,0 +1,333 @@
+{
+ "music": {
+  "menu": {
+   "title": "Pac4Dead 67 - Tema principal",
+   "file": "music/menu.ogg",
+   "loop": true,
+   "gen_bgm": {
+    "preset": 0,
+    "transp": -2,
+    "instr": 3,
+    "seeds": [
+     67,
+     68
+    ]
+   },
+   "mml": [
+    [
+     "T133 L16 @ENV1{0,0,127,60,102,10,0} Q88 V96 @2 @ENV1 @VIB0 R4. O5F<FG8.F8.A#8 >C8.D8.D#8<G#2 >D2<A#4F4 >D#4&16<G#>G#C<G#2 R4.>F<FG8.F8.A#8 >C8.D8.D#8<G#2 >D1 D#8DD#F2<F8F8",
+     "T133 L16 @ENV1{127} @VIB1{60,20,25} Q88 V112 @0 @ENV1 @VIB1 O2A#8>A#R<A#8>A#R<A#8>A#R<A#8>A#R [<G#8>G#R<G#8>G#R<G#8>G#R<G#8>G#R<A#8>A#R<A#8>A#R<A#8>A#R<A#8>A#R]3 <G#8>G#R<G#8>G#R<A8>AR<A>A<A8",
+     "T133 L8 @ENV1{0,0,127,60,102,10,0} Q94 V64 @2 @ENV1 @VIB0 R4 O3F O5D16R16R4<DF G#4GFD#DC4 A#4AGF4D4 >C4CD#16<G#16R4D#4& D#4.>D16R16R4.<F G#2R2 A#4AGFD#D4 >C<G#>C4C4<CR",
+     "T133 L8 @ENV1{0,0,127,12,0} @ENV2{127,8,0} @ENV3{38,10,0} Q94 V80 @3 @ENV1 @VIB0 @ENV2 O5C4 @ENV3 >A# @ENV2 O4C>C4 @ENV3 >A# @ENV2 O4C16 @ENV3 O6A#16 [@ENV2 <C4 @ENV3 >A# @ENV2 O4C>C4 @ENV3 >A# @ENV2 O4C16 @ENV3 O6A#16]2 @ENV2 <C4 @ENV3 >A# @ENV2 O4C>C4 @ENV3 >[A#16A#16]2 [@ENV2 O4C4 @ENV3 O6A# @ENV2 <C<C4 @ENV3 O6A# @ENV2 <C16 @ENV3 >A#16]3 @ENV2 O4C4 @ENV3 O6A# @ENV2 <C<C4 @ENV3 O6[A#16A#16]2"
+    ],
+    [
+     "T133 L4 @ENV1{0,0,127,60,102,10,0} Q88 V96 @2 @ENV1 @VIB0 O5D8.<A#8.>F&16F16F D#G#G#4.<G#8 >F4.D#F16<F16F >C&16<A#16>C16D#16C2 D8.<A#8.>F&16F16F D#G#G#4.<G#8 >D8<F16A#16>D2F8D8 D#4.&16C<A#16A16>F8.",
+     "T133 L16 @ENV1{127} @VIB1{60,20,25} Q88 V112 @0 @ENV1 @VIB1 O2A#8>A#R<A#8>A#R<A#8>A#R<A#8>A#R [<G#8>G#R<G#8>G#R<G#8>G#R<G#8>G#R<A#8>A#R<A#8>A#R<A#8>A#R<A#8>A#R]3 <G#8>G#R<G#8>G#R<A8>AR<A>A<A8",
+     "T133 L4 @ENV1{0,0,127,60,102,10,0} Q94 V64 @2 @ENV1 @VIB0 O4A#8.F8.>D&16D16D CD#D#C8R8 DD8<A#&16R16D G#G8F8D#D# A#8.F8.>D&16D16D CD#D#4.R8 <A#8R16F16A#A8G8F8A#8 >CC8.<AF8>C8.",
+     "T133 L8 @ENV1{0,0,127,12,0} @ENV2{127,8,0} @ENV3{38,10,0} Q94 V80 @3 @ENV1 @VIB0 @ENV2 O5C4 @ENV3 >A# @ENV2 O4C>C4 @ENV3 >A# @ENV2 O4C16 @ENV3 O6A#16 [@ENV2 <C4 @ENV3 >A# @ENV2 O4C>C4 @ENV3 >A# @ENV2 O4C16 @ENV3 O6A#16]2 @ENV2 <C4 @ENV3 >A# @ENV2 O4C>C4 @ENV3 >[A#16A#16]2 [@ENV2 O4C4 @ENV3 O6A# @ENV2 <C<C4 @ENV3 O6A# @ENV2 <C16 @ENV3 >A#16]3 @ENV2 O4C4 @ENV3 O6A# @ENV2 <C<C4 @ENV3 O6[A#16A#16]2"
+    ]
+   ]
+  },
+  "level1": {
+   "title": "Laberinto Podrido",
+   "file": "music/level1.ogg",
+   "loop": true,
+   "gen_bgm": {
+    "preset": 4,
+    "transp": 0,
+    "instr": 3,
+    "seeds": [
+     404,
+     405
+    ]
+   },
+   "mml": [
+    [
+     "T120 L8 @ENV1{0,0,127,60,102,10,0} Q88 V96 @2 @ENV1 @VIB0 O5E8.<A8.A>C2 <B1 A8.>F8.<AF2 >D1 E8.<A8.A>C2 <B1 A8.>F8.<AF2 B4>D4D4.<G#",
+     "T120 L16 @ENV1{127} @VIB1{60,20,25} Q88 V112 @0 @ENV1 @VIB1 O3A4.A4.R8AA G4.G4.R8GG F4.F4.R8FF G4.G4.R8GG A4.A4.R8AA G4.G4.R8GG F4.F4.R8FF G4.G4.G#G#8.",
+     "T120 L4 @ENV1{0,0,127,40,25,10,0} Q94 V64 @2 @ENV1 @VIB0 O5C8.R16<E8R8AE GF8E8D8C8<B >F8.>C8.<F8R<A >B<BBB O5C8.R8.R8<A2 G1 F8.>C8.<F8R2 GBB<B8R8",
+     "T120 L16 @ENV1{0,0,127,12,0} @ENV2{127,8,0} @ENV3{38,10,0} Q94 V80 @3 @ENV1 @VIB0 @ENV3 O6[A#8A#4A#A#]2 [[A#8A#4A#A#]2]2 A#8A#4A#A#[A#8]3 @ENV2 <C @ENV3 >A# [[A#8A#4A#A#]2]3 A#8A#4A#A#[A#8]3 @ENV2 O4C @ENV3 O6A#"
+    ],
+    [
+     "T120 L8 @ENV1{0,0,127,60,102,10,0} Q88 V96 @2 @ENV1 @VIB0 O5C1 <B2&8>CD<B R4.>C<BA>C<F B4.G4.>G4 C1 <B2&8>CD<B R4.>C<BA>C<F B4.B4.B4",
+     "T120 L16 @ENV1{127} @VIB1{60,20,25} Q88 V112 @0 @ENV1 @VIB1 O3A4.A4.R8AA G4.G4.R8GG F4.F4.R8FF G4.G4.R8GG A4.A4.R8AA G4.G4.R8GG F4.F4.R8FF G4.G4.G#G#8.",
+     "T120 L8 @ENV1{0,0,127,40,25,10,0} Q94 V64 @2 @ENV1 @VIB0 O4A4GFEDC4 G4FEDG4G F4EDC<BAR >G4FED4>D4 <A1 G2&8G4G F4.AF4AR G4<B>G#4.G#4",
+     "T120 L16 @ENV1{0,0,127,12,0} @ENV2{127,8,0} @ENV3{38,10,0} Q94 V80 @3 @ENV1 @VIB0 @ENV3 O6[A#8A#4A#A#]2 [[A#8A#4A#A#]2]2 A#8A#4A#A#[A#8]3 @ENV2 <C @ENV3 >A# [[A#8A#4A#A#]2]3 A#8A#4A#A#[A#8]3 @ENV2 O4C @ENV3 O6A#"
+    ]
+   ]
+  },
+  "level2": {
+   "title": "Turno de Noche en el Cementerio",
+   "file": "music/level2.ogg",
+   "loop": true,
+   "gen_bgm": {
+    "preset": 2,
+    "transp": -3,
+    "instr": 0,
+    "seeds": [
+     1313,
+     1314
+    ]
+   },
+   "mml": [
+    [
+     "T92 L8 @ENV1{0,15,127,60,64,10,0} @VIB1{90,20,25} Q88 V96 @1 @ENV1 @VIB1 O5C#4.A4.E4 <B2&8B>G#G# A1 <BG>G2. C#4.A4.E4 <B2&8B>G#G# <A8.A8.AB2 >C#8.D8.<A>C#2",
+     "T92 L8 @ENV1{127} @VIB1{60,20,25} Q94 V112 @0 @ENV1 @VIB1 O2A>EAE<A>EAE <EB>E<BEB>E<B F>CFC<F>CFC <G>DGD<G>DGD <A>EAE<A>EAE <EB>E<BEB>E<B F>CFC<G>DGD <A>EAE<A4>A4",
+     "T92 L8 @ENV1{0,15,127,60,64,10,0} @VIB1{90,20,25} Q88 V32 @1 @ENV1 @VIB1 R16 O5C#4.A4.E8.& E16<B2&8B>G#G#16& G#16A2.&8.& A16<BG>G2&8.& G16C#4.A4.E8.& E16<B2&8B>G#G#16& G#16<A8.A8.AB4.&16& B16>C#8.D8.<A>C#4.&16",
+     "T92 L16 @ENV1{127} Q100 V112 @0 @ENV1 @VIB0"
+    ],
+    [
+     "T92 L8 @ENV1{0,15,127,60,64,10,0} @VIB1{90,20,25} Q88 V96 @1 @ENV1 @VIB1 O5C#2E4E4 F#8.G#8.<G#>E2 F8.G8.A<A2 BGB2. >C#2E4E4 F#8.G#8.<G#>E2 <A2&8B>GD D2&8EEC#",
+     "T92 L8 @ENV1{127} @VIB1{60,20,25} Q94 V112 @0 @ENV1 @VIB1 O2A>EAE<A>EAE <EB>E<BEB>E<B F>CFC<F>CFC <G>DGD<G>DGD <A>EAE<A>EAE <EB>E<BEB>E<B F>CFC<G>DGD <A>EAE<A4>A4",
+     "T92 L8 @ENV1{0,15,127,60,64,10,0} @VIB1{90,20,25} Q88 V32 @1 @ENV1 @VIB1 R16 O5C#2E4E8.& E16F#8.G#8.<G#>E4.&16& E16F8.G8.A<A4.&16& A16BGB2&8.& B16>C#2E4E8.& E16F#8.G#8.<G#>E4.&16& E16<A2&8B>GD16& D16D2&8EEC#16",
+     "T92 L16 @ENV1{127} Q100 V112 @0 @ENV1 @VIB0"
+    ]
+   ]
+  },
+  "level3": {
+   "title": "Neon y Necrosis",
+   "file": "music/level3.ogg",
+   "loop": true,
+   "gen_bgm": {
+    "preset": 6,
+    "transp": -1,
+    "instr": 3,
+    "seeds": [
+     1987,
+     1988
+    ]
+   },
+   "mml": [
+    [
+     "T150 L16 @ENV1{0,0,127,60,102,10,0} Q88 V96 @2 @ENV1 @VIB0 O5D#4.C#<BB4.>D#G# G#8.G8.G#8G#4G#4 R4.<G#8>D#8C#8<B8B8 >F4.F<F>F4.C#F D#4.C#<BB4.>D#G# G#8.G8.G#8G#4G#4 G8.F8.D#8<B2 >G#4.<A#4.A#4",
+     "T150 L16 @ENV1{127} @VIB1{60,20,25} Q81 V112 @0 @ENV1 @VIB1 [O2G#R>D#G#<G#R>D#G#<G#R>D#G#<G#R>D#G#C#RG#>C#<C#RG#>C#<C#RG#>C#<C#RG#>C#]3 O2G#R>D#G#<G#R>D#G#<G#R>D#G#<G#R>D#G# C#RG#>C#<C#RG#>C# O2D#R>[D#D#]2D#R",
+     "T150 L4 @ENV1{0,0,127,60,102,10,0} Q94 V64 @2 @ENV1 @VIB0 O4B<B8>G#8G#<B8>B16>D#16 F8.C#&16FF D#C#8<B8B8G#G#8 >C#<B8A#8G#F8G#16>C#16 <B4.G#8G#4.B16>D#16 F8.C#&16FF D#8.<B&16G#<B O5F<G#8G4.G",
+     "T150 L16 @ENV1{0,0,127,12,0} @ENV2{127,16,0} @ENV3{38,10,0} Q94 V80 @3 @ENV1 @VIB0 @ENV3 O6A#8A#A# @ENV2 <A#8 @ENV3 >A#A#A#8A#A# @ENV2 <A#8 @ENV3 >A#A# [A#8A#A# @ENV2 <A#8 @ENV3 >A#A#A#8A#A# @ENV2 <A#8 @ENV3 >A#A#]2 A#8A#A# @ENV2 <A#8 @ENV3 >A#A#A#8A#A# @ENV2 <A#8 @ENV3 >A# @ENV2 <A# @ENV3 >A#8A#A# @ENV2 <A#8 @ENV3 >A#A#A#8A#A# @ENV2 <A#8 @ENV3 >A#A# [A#8A#A# @ENV2 <A#8 @ENV3 >A#A#A#8A#A# @ENV2 <A#8 @ENV3 >A#A#]2 A#8A#A# @ENV2 <A#8 @ENV3 >A#A#A#8A#A# @ENV2 <A#8 @ENV3 >A# @ENV2 <A#"
+    ],
+    [
+     "T150 L16 @ENV1{0,0,127,60,102,10,0} Q88 V96 @2 @ENV1 @VIB0 R2R8 O4G#8B8>D#8 F4&16<FF>C#<F2 GG#A#B>C#4D#FGG#<G#4 A#B>C#D#FGG#F<G#2 R2R8G#8B8>D#8 F4&16<FF>C#<F2 B4.B4BG#G#4 G8.F8.A#4&16>GG4",
+     "T150 L16 @ENV1{127} @VIB1{60,20,25} Q81 V112 @0 @ENV1 @VIB1 [O2G#R>D#G#<G#R>D#G#<G#R>D#G#<G#R>D#G#C#RG#>C#<C#RG#>C#<C#RG#>C#<C#RG#>C#]3 O2G#R>D#G#<G#R>D#G#<G#R>D#G#<G#R>D#G# C#RG#>C#<C#RG#>C# O2D#R>[D#D#]2D#R",
+     "T150 L8 @ENV1{0,0,127,60,102,10,0} Q94 V64 @2 @ENV1 @VIB0 R4 O4B4>D#R<G#B >C#4<BA#G#R<G#4 >D#4GFD#4<D#4 >F4D#C#<BA#G#4& G#2&8R>G#B >C#4&16R16R16<G#16R2 G#4GFD#G#16R16R4 <G#4G#>G4&16>D#16D#4",
+     "T150 L16 @ENV1{0,0,127,12,0} @ENV2{127,16,0} @ENV3{38,10,0} Q94 V80 @3 @ENV1 @VIB0 @ENV3 O6A#8A#A# @ENV2 <A#8 @ENV3 >A#A#A#8A#A# @ENV2 <A#8 @ENV3 >A#A# [A#8A#A# @ENV2 <A#8 @ENV3 >A#A#A#8A#A# @ENV2 <A#8 @ENV3 >A#A#]2 A#8A#A# @ENV2 <A#8 @ENV3 >A#A#A#8A#A# @ENV2 <A#8 @ENV3 >A# @ENV2 <A# @ENV3 >A#8A#A# @ENV2 <A#8 @ENV3 >A#A#A#8A#A# @ENV2 <A#8 @ENV3 >A#A# [A#8A#A# @ENV2 <A#8 @ENV3 >A#A#A#8A#A# @ENV2 <A#8 @ENV3 >A#A#]2 A#8A#A# @ENV2 <A#8 @ENV3 >A#A#A#8A#A# @ENV2 <A#8 @ENV3 >A# @ENV2 <A#"
+    ]
+   ]
+  },
+  "boss": {
+   "title": "Papa Ha Llegado",
+   "file": "music/boss.ogg",
+   "loop": true,
+   "gen_bgm": {
+    "preset": 7,
+    "transp": -5,
+    "instr": 3,
+    "seeds": [
+     666,
+     667
+    ]
+   },
+   "mml": [
+    [
+     "T171 L16 @ENV1{0,0,127,60,102,10,0} Q88 V96 @1 @ENV1 @VIB0 O4A4&16AA>F#D2 <B4&16>CDE<G2 A8BBB2B8A8 >[F#4.]2G4 <A4&16AA>F#D2 <B4&16>CDE<G2 A4A4B4.A8 R4.B8>C#8D#8E8<B8",
+     "T171 L16 @ENV1{127} @VIB1{60,20,25} Q94 V112 @0 @ENV1 @VIB1 O3B8BBB8BBB8BBB8BB >C8CCC8CCC8CCC8CC D8DDD8DDD8DDD8DD <E8EEE8EEE8EEE8EE B8BBB8BBB8BBB8BB >C8CCC8CCC8CCC8CC D8DDD8DDD8DDD8DD <E8EEE8EE<E8>EE<E8EE",
+     "T171 L4 @ENV1{0,0,127,60,102,10,0} Q94 V64 @1 @ENV1 @VIB0 O4F#F#8F#16>D16<BF# GGEE F#8.F#16F#F#F#8F#8 >D<D8>D4.E <F#&16[F#16]2>D16<B2 G&16G8.E2 [F#]3F#8F#8 RE8D#8C#8<B>G#8",
+     "T171 L16 @ENV1{0,0,127,12,0} @ENV2{127,8,0} @ENV3{127,16,0} @ENV4{38,10,0} Q94 V80 @3 @ENV1 @VIB0 @ENV2 O5C8 @ENV4 >A#A# @ENV3 <A#8 @ENV4 >A#A# @ENV2 O4C8 @ENV4 O6A#A# @ENV3 <A#8 @ENV4 >A#A# [@ENV2 <C8 @ENV4 >A#A# @ENV3 <A#8 @ENV4 >A#A# @ENV2 O4C8 @ENV4 O6A#A# @ENV3 <A#8 @ENV4 >A#A#]2 @ENV2 <C8 @ENV4 >A#A# @ENV3 <A#8 @ENV4 >A#A# @ENV2 O4C8 @ENV4 O6A#A# @ENV3 <A#A#A#8 @ENV2C8 @ENV4 >A#A# @ENV3 <A#8 @ENV4 >A#A# @ENV2 O4C8 @ENV4 O6A#A# @ENV3 <A#8 @ENV4 >A#A# [@ENV2 <C8 @ENV4 >A#A# @ENV3 <A#8 @ENV4 >A#A# @ENV2 O4C8 @ENV4 O6A#A# @ENV3 <A#8 @ENV4 >A#A#]2 @ENV2 <C8 @ENV4 >A#A# @ENV3 <A#8 @ENV4 >A#A# @ENV2 O4C8 @ENV4 O6A#A# @ENV3 <A#A#A#8"
+    ],
+    [
+     "T171 L16 @ENV1{0,0,127,60,102,10,0} Q88 V96 @1 @ENV1 @VIB0 O4F#4.GF#F#4.AA B8>E8E2. F#F#EDC4<BA>F#<BB4 A8.G8.F#8F#2 F#4.GF#F#4.AA B8>E8E2. D8C8<B8A4GF#F#4 R2R2",
+     "T171 L16 @ENV1{127} @VIB1{60,20,25} Q94 V112 @0 @ENV1 @VIB1 O3B8BBB8BBB8BBB8BB >C8CCC8CCC8CCC8CC D8DDD8DDD8DDD8DD <E8EEE8EEE8EEE8EE B8BBB8BBB8BBB8BB >C8CCC8CCC8CCC8CC D8DDD8DDD8DDD8DD <E8EEE8EE<E8>EE<E8EE",
+     "T171 L8 @ENV1{0,0,127,60,102,10,0} Q94 V64 @1 @ENV1 @VIB0 R4 O4DRD4D[F#16]2 G>CC4<B4G4 >D16D16<BA4F#>D16<F#16F#4 F#8.E8.R<G4G4 R4.RR4.>[F#16]2 G>CC2. <BAF#4F#RR4 <G#4G#4B4B4",
+     "T171 L16 @ENV1{0,0,127,12,0} @ENV2{127,8,0} @ENV3{127,16,0} @ENV4{38,10,0} Q94 V80 @3 @ENV1 @VIB0 @ENV2 O5C8 @ENV4 >A#A# @ENV3 <A#8 @ENV4 >A#A# @ENV2 O4C8 @ENV4 O6A#A# @ENV3 <A#8 @ENV4 >A#A# [@ENV2 <C8 @ENV4 >A#A# @ENV3 <A#8 @ENV4 >A#A# @ENV2 O4C8 @ENV4 O6A#A# @ENV3 <A#8 @ENV4 >A#A#]2 @ENV2 <C8 @ENV4 >A#A# @ENV3 <A#8 @ENV4 >A#A# @ENV2 O4C8 @ENV4 O6A#A# @ENV3 <A#A#A#8 @ENV2C8 @ENV4 >A#A# @ENV3 <A#8 @ENV4 >A#A# @ENV2 O4C8 @ENV4 O6A#A# @ENV3 <A#8 @ENV4 >A#A# [@ENV2 <C8 @ENV4 >A#A# @ENV3 <A#8 @ENV4 >A#A# @ENV2 O4C8 @ENV4 O6A#A# @ENV3 <A#8 @ENV4 >A#A#]2 @ENV2 <C8 @ENV4 >A#A# @ENV3 <A#8 @ENV4 >A#A# @ENV2 O4C8 @ENV4 O6A#A# @ENV3 <A#A#A#8"
+    ]
+   ]
+  },
+  "level_start": {
+   "title": "Jingle inicio de nivel",
+   "file": "music/level_start.ogg",
+   "loop": false,
+   "mml": [
+    [
+     "T150 Q90 @1 V100 L16 O4 C E G >C< R G >C E G4 R8",
+     "T150 Q90 @2 V70 L16 O3 C R C R C R C R E4 R8",
+     "T150 Q60 @3 V60 L16 O5 C R C R C R C C C4 R8"
+    ]
+   ]
+  },
+  "level_clear": {
+   "title": "Jingle puertas abiertas",
+   "file": "music/level_clear.ogg",
+   "loop": false,
+   "mml": [
+    [
+     "T140 Q90 @1 V100 L8 O4 G >C E G E C< G2",
+     "T140 Q90 @0 V90 L8 O3 C G >C E C< G C2"
+    ]
+   ]
+  },
+  "game_over": {
+   "title": "Game Over",
+   "file": "music/game_over.ogg",
+   "loop": false,
+   "mml": [
+    [
+     "T80 Q95 @1 V100 L8 O4 G F# F E- D C <B4. R8 >C2",
+     "T80 Q95 @0 V100 L4 O2 G G- F E- D2 C2",
+     "T80 Q80 @3 V40 L2 O2 C R C R"
+    ]
+   ]
+  },
+  "boss_reveal": {
+   "title": "Papa aparece",
+   "file": "music/boss_reveal.ogg",
+   "loop": false,
+   "mml": [
+    [
+     "T60 Q100 @2 V120 @VIB1{0,6,60} L1 O1 C & C",
+     "T60 Q100 @0 V127 L2 O1 C C- C C-",
+     "T60 Q100 @3 V100 @ENV1{127,96,40,96,0} L1 O1 C C"
+    ]
+   ]
+  }
+ },
+ "sfx": {
+  "shoot_ak": {
+   "mml": "T240 Q100 @3 V120 L64 O6 C O5 G O4 C",
+   "file": "sfx/shoot_ak.wav",
+   "sec": 0.097
+  },
+  "shoot_glock": {
+   "mml": "T240 Q100 @3 V127 L32 O5 C @1 V90 O3 C",
+   "file": "sfx/shoot_glock.wav",
+   "sec": 0.113
+  },
+  "shoot_empty": {
+   "mml": "T240 Q50 @1 V50 L64 O7 C R C",
+   "file": "sfx/shoot_empty.wav",
+   "sec": 0.097
+  },
+  "bat_swing": {
+   "mml": "T240 Q100 @3 V90 @GLI1{1200,16} L16 O4 C",
+   "file": "sfx/bat_swing.wav",
+   "sec": 0.113
+  },
+  "bat_hit": {
+   "mml": "T240 Q100 @1 V127 @GLI1{600,12} L32 O2 C @3 V120 O3 C",
+   "file": "sfx/bat_hit.wav",
+   "sec": 0.113
+  },
+  "bullet_hit_wall": {
+   "mml": "T240 Q100 @3 V70 L64 O7 C O6 C",
+   "file": "sfx/bullet_hit_wall.wav",
+   "sec": 0.081
+  },
+  "enemy_hit": {
+   "mml": "T240 Q100 @2 V110 L64 O5 C <G >C <C",
+   "file": "sfx/enemy_hit.wav",
+   "sec": 0.113
+  },
+  "enemy_die": {
+   "mml": "T200 Q100 @2 V120 @GLI1{-1500,36} L8 O4 C @3 V90 L16 O3 C",
+   "file": "sfx/enemy_die.wav",
+   "sec": 0.275
+  },
+  "enemy_alert": {
+   "mml": "T200 Q90 @2 V70 L32 O5 C R C R",
+   "file": "sfx/enemy_alert.wav",
+   "sec": 0.2
+  },
+  "player_hurt": {
+   "mml": "T200 Q100 @1 V127 @GLI1{900,10} L16 O3 C <G <C",
+   "file": "sfx/player_hurt.wav",
+   "sec": 0.275
+  },
+  "player_die": {
+   "mml": "T120 Q100 @1 V120 @GLI1{2400,96} L2 O3 C @3 V90 L8 O2 C",
+   "file": "sfx/player_die.wav",
+   "sec": 1.3
+  },
+  "shield_block": {
+   "mml": "T240 Q100 @0 V127 L64 O6 C >C <C >C <C",
+   "file": "sfx/shield_block.wav",
+   "sec": 0.128
+  },
+  "pickup_weapon": {
+   "mml": "T200 Q90 @1 V110 L32 O4 C E G >C E G",
+   "file": "sfx/pickup_weapon.wav",
+   "sec": 0.275
+  },
+  "pickup_ammo": {
+   "mml": "T240 Q90 @1 V100 L64 O5 C G >C",
+   "file": "sfx/pickup_ammo.wav",
+   "sec": 0.097
+  },
+  "pickup_fruit": {
+   "mml": "T220 Q90 @2 V110 L32 O5 E G B >E",
+   "file": "sfx/pickup_fruit.wav",
+   "sec": 0.186
+  },
+  "use_platalinterna": {
+   "mml": "T200 Q100 @2 V110 @VIB1{0,3,80} L16 O6 C E G >C",
+   "file": "sfx/use_platalinterna.wav",
+   "sec": 0.35
+  },
+  "use_framvida": {
+   "mml": "T180 Q90 @0 V127 L16 O5 C E G >C <G >C4",
+   "file": "sfx/use_framvida.wav",
+   "sec": 0.8
+  },
+  "use_nuezcoraza": {
+   "mml": "T180 Q90 @1 V110 L16 O3 G B >D G >D4",
+   "file": "sfx/use_nuezcoraza.wav",
+   "sec": 0.717
+  },
+  "doors_open": {
+   "mml": "T120 Q100 @3 V120 @ENV1{127,48,60,48,0} L4 O2 C @1 V100 L16 O3 C <G <C",
+   "file": "sfx/doors_open.wav",
+   "sec": 0.925
+  },
+  "gate_close": {
+   "mml": "T120 Q100 @3 V127 L4 O1 C @1 V127 L8 O1 C",
+   "file": "sfx/gate_close.wav",
+   "sec": 0.8
+  },
+  "boss_roar": {
+   "mml": "T60 Q100 @3 V127 @VIB1{0,2,400} L1 O1 C",
+   "file": "sfx/boss_roar.wav",
+   "sec": 4.05
+  },
+  "screen_shake": {
+   "mml": "T60 Q100 @3 V100 @ENV1{127,192,0} L1 O0 C",
+   "file": "sfx/screen_shake.wav",
+   "sec": 4.05
+  },
+  "menu_move": {
+   "mml": "T240 Q60 @1 V60 L64 O6 C",
+   "file": "sfx/menu_move.wav",
+   "sec": 0.066
+  },
+  "menu_select": {
+   "mml": "T240 Q90 @1 V90 L32 O5 C G >C",
+   "file": "sfx/menu_select.wav",
+   "sec": 0.144
+  },
+  "menu_back": {
+   "mml": "T240 Q90 @1 V80 L32 O5 G C",
+   "file": "sfx/menu_back.wav",
+   "sec": 0.113
+  },
+  "text_blip": {
+   "mml": "T240 Q40 @2 V40 L64 O6 C",
+   "file": "sfx/text_blip.wav",
+   "sec": 0.066
+  },
+  "name_letter": {
+   "mml": "T240 Q60 @2 V60 L64 O6 E",
+   "file": "sfx/name_letter.wav",
+   "sec": 0.066
+  },
+  "highscore": {
+   "mml": "T160 Q90 @1 V110 L16 O5 C E G >C <G >C E G >C4",
+   "file": "sfx/highscore.wav",
+   "sec": 1.175
+  }
+ }
+}

@@ -1,0 +1,48 @@
+name: build
+
+# Compila el juego para Windows, macOS, Linux y web. Se lanza a mano (Actions > build > Run)
+# o al publicar una release. Requiere main.py en la raiz.
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - name: PyInstaller
+        shell: bash
+        run: |
+          SEP=":"; [ "$RUNNER_OS" = "Windows" ] && SEP=";"
+          uv run pyinstaller --onefile --windowed --name Pac4Dead67 --add-data "assets${SEP}assets" main.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pac4Dead67-${{ runner.os }}
+          path: dist/*
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - name: pyxapp + html
+        run: |
+          mkdir -p /tmp/pac4dead67 && cp -r main.py assets /tmp/pac4dead67/ && rm -rf /tmp/pac4dead67/assets/preview
+          find . -maxdepth 1 -name '*.py' ! -name 'main.py' -exec cp {} /tmp/pac4dead67/ \;
+          [ -d game ] && cp -r game /tmp/pac4dead67/ || true
+          (cd /tmp && uv run --project "$GITHUB_WORKSPACE" pyxel package pac4dead67 pac4dead67/main.py \
+            && uv run --project "$GITHUB_WORKSPACE" pyxel app2html pac4dead67.pyxapp)
+          mkdir -p web && cp /tmp/pac4dead67.html web/index.html && cp /tmp/pac4dead67.pyxapp web/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pac4Dead67-web
+          path: web/*

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.audio_tmp/
+build/
+dist/
+*.spec
+*.pyxapp
+*.html
+!docs/**/*.html

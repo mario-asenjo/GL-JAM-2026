@@ -1,0 +1,14 @@
+[project]
+name = "pac4dead67"
+version = "0.1.0"
+description = "Pac4Dead 67 - GlitchLabs Game Jam 2026 (pyxel)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["pyxel>=3.0.8,<3.1"]
+
+[dependency-groups]
+# herramientas de assets y empaquetado (uv las instala con `uv sync` por defecto)
+dev = ["pillow>=10", "numpy>=1.26", "pyinstaller>=6.10"]
+
+[tool.uv]
+package = false
