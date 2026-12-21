@@ -72,6 +72,8 @@ class Player:
             self.death_t += 1
             return
         d = None if self.frozen else I.move_dir()
+        # con el ataque pulsado se mantiene la direccion: se puede retroceder disparando
+        strafe = self.weapon is not None and I.held(I.ATTACK)
         if self.target:
             self.anim += 1
             self.t += C.PLAYER_SPEED / C.FPS
@@ -81,10 +83,11 @@ class Player:
                 self._pickup(level, events)
         if not self.target:
             if d and level.is_free(self.cell[0] + d[0], self.cell[1] + d[1]):
-                self.facing = d
+                if not strafe:
+                    self.facing = d
                 self.target = (self.cell[0] + d[0], self.cell[1] + d[1])
             else:
-                if d:
+                if d and not strafe:
                     self.facing = d      # girar contra un muro sirve para apuntar
                 self.t = 0.0
         x, y = self.cell

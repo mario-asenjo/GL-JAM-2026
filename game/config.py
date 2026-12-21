@@ -22,12 +22,14 @@ BLINK_PERIOD_FRAMES = 3
 MOUTH_ANIM_FRAMES = 4           # frames de juego por frame de boca
 
 # --- enemigos -------------------------------------------------------------
-CHASE_START = 12                # celdas: empieza a perseguir
-CHASE_STOP = 16                 # celdas: deja de perseguir
+CHASE_START = 8                 # celdas: empieza a perseguir (dentro de la vision: se ve venir)
+CHASE_STOP = 12                 # celdas: deja de perseguir
 CHASE_REPATH_SEC = 0.5
 GHOST_FREEZE_AFTER_HIT_SEC = 1.0
 GHOST_STUN_SEC = 0.5            # tras batazo
 GHOST_ANIM_FRAMES = 8
+GHOST_WAKE_SEC = 4.0            # salen de la tumba tras la intro (da tiempo a orientarse)
+CHASE_MISTAKE = 0.25            # prob. de equivocarse en un cruce al perseguir (no son perfectos)
 MAZE_LOOP_RATIO = 0.10          # % de muros extra que se quitan para crear bucles
 
 

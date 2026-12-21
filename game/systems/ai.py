@@ -30,8 +30,7 @@ class Enemies:
         for i in range(cfg.enemies):
             g = Ghost(level.spawns[i % len(level.spawns)], GHOST_COLORS[i % len(GHOST_COLORS)], cfg.enemy_hp)
             g.dir = rng.choice(DIRS)
-            if i >= len(level.spawns):
-                g.freeze("FROZEN", SPAWN_STAGGER_SEC * (i // len(level.spawns)))
+            g.freeze("FROZEN", C.GHOST_WAKE_SEC + SPAWN_STAGGER_SEC * (i // len(level.spawns)))
             self.ghosts.append(g)
         self.flow: dict = {}
         self.flow_from = None
@@ -92,7 +91,7 @@ class Enemies:
         opts = [d for d in DIRS if free(x + d[0], y + d[1])]
         if not opts:
             return
-        if g.state == "CHASE" and self.flow:
+        if g.state == "CHASE" and self.flow and (len(opts) < 3 or self.rng.random() >= C.CHASE_MISTAKE):
             best = min(opts, key=lambda d: self.flow.get((x + d[0], y + d[1]), 1 << 30))
             if (x + best[0], y + best[1]) in self.flow:
                 g.dir = best
