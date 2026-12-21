@@ -11,7 +11,8 @@ Visión reducida, laberintos aleatorios, tres niveles con armas cada vez más co
 # 1. instala uv: https://docs.astral.sh/uv/getting-started/installation/
 uv sync
 uv run tools/gallery.py    # visor de assets (A/D páginas, W/S + ENTER audio)
-uv run main.py             # el juego (cuando exista)
+uv run main.py             # el juego
+uv run pytest -q           # tests de aceptación
 ```
 
 Controles: **WASD** moverse · **Enter / clic izquierdo** disparar o batear · **Q** cambiar fruta · **E** usar fruta · **ESC** pausa.
@@ -20,7 +21,8 @@ Controles: **WASD** moverse · **Enter / clic izquierdo** disparar o batear · *
 
 - [`ASSETS.md`](ASSETS.md): catálogo de sprites, música y efectos, y cómo usarlos.
 - [`docs/GDD_ADDENDUM.md`](docs/GDD_ADDENDUM.md): decisiones que faltaban en el GDD (combate, IA, puntuación, escenas, empaquetado).
-- [`docs/PLAN.md`](docs/PLAN.md): hitos en orden, recortes y estimación.
+- [`docs/PLAN.md`](docs/PLAN.md): plan de implementación, definición de hecho, recortes y estimación.
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): carpetas, escenas, fases y contratos.
 - [`AGENTS.md`](AGENTS.md): reglas para los agentes de IA del equipo.
 
 ## Empaquetado

@@ -1,86 +1,66 @@
-# Pac4Dead 67 — Plan de implementación (1 persona + su agente)
+# Pac4Dead 67 — Plan de implementación (una iteración, de principio a fin)
 
-Objetivo: entrega jugable en **~5 h de reloj**. El agente escribe el código. Mario prueba cada hito
-(5-10 min), decide y encarga el siguiente. Todo es secuencial y **cada hito termina con algo que se
-puede jugar**: si el tiempo se acaba, se entrega el último hito que funcione.
+**Una sola iteración** de una persona con su agente. El agente sigue los pasos en orden, sin parar entre ellos.
+Al terminar cada paso, el juego arranca, los tests de ese paso pasan y se hace commit con su tag.
+La persona prueba los pasos jugables (marcados con 🎮) mientras el agente sigue con el siguiente.
 
-Fuentes de verdad: `AGENTS.md` (reglas), `docs/GDD_ADDENDUM.md` (diseño cerrado), `ASSETS.md` (nombres de assets).
+Documentos:
+- `AGENTS.md`: reglas.
+- `docs/GDD_ADDENDUM.md`: diseño cerrado.
+- `docs/ARCHITECTURE.md`: carpetas, escenas, fases y contratos.
+- `ASSETS.md`: nombres de assets.
+- `game/config.py`: todos los números.
 
-## Cómo trabajar rápido
+Cada módulo de `game/` ya tiene su docstring y sus firmas: **implementar = rellenar los `NotImplementedError`**,
+sin cambiar las firmas que usan los tests.
 
-- **Una sesión del agente por hito**, con el prompt de abajo. Al acabar: `uv run main.py`, 5 min de prueba, commit.
-- **Directo a `main`** con commits pequeños, sin ramas ni PRs (no hay nadie con quien chocar). Una etiqueta por hito
-  (`git tag h3`) para volver atrás si algo se rompe.
-- **Todos los números en `game/config.py`.** Equilibrar = editar ese fichero, sin tocar la lógica.
-- Mientras el agente trabaja, Mario prueba el hito anterior o prepara la página de entrega. No hay que esperar mirando.
-- Si un hito pasa de 1,5 veces su tiempo, se aplica el primer recorte de la lista y se sigue.
+## Pasos
 
-## Estructura de ficheros
+| # | Paso | Módulos | Listo cuando | Tag | Tiempo |
+|---|---|---|---|---|---|
+| 1 | Base pura | `core/grid.py`, `core/timer.py`, `world/maze.py`, `world/placement.py`, `systems/scoring.py`, `data/storage.py` | `pytest tests/test_grid.py tests/test_maze.py tests/test_scoring.py tests/test_storage.py` en verde | `s1` | 0:30 |
+| 2 | Motor y menú | `app.py`, `core/scene.py`, `core/input.py`, `core/camera.py`, `ui/widgets.py` (Menu + draw_frame), `scenes/title.py` (Jugar / Salir) | `uv run main.py` muestra el logo y el menú con música | `s2` | 0:25 |
+| 3 🎮 | Explorar | `world/level.py`, `world/tiles.py`, `components/player.py` (movimiento y dibujo), `systems/vision.py`, `scenes/play.py` (INTRO → PLAYING) | Te mueves por el laberinto del nivel 1 a oscuras, con la cámara centrada | `s3` | 0:40 |
+| 4 🎮 | Pelear | `systems/ai.py`, `components/ghost.py`, `systems/combat.py`, `components/effects.py`, `systems/audio.py`, vidas e invencibilidad en `player.py` | **Nivel 1 jugable**: coger la AK y matar a 4 fantasmas, o morir | `s4` | 0:50 |
+| 5 🎮 | Tres niveles | Objetos, munición y frutas (Q/E, escudo), `ui/minimap.py`, salidas, `PlayScene(n+1)` con *carry*, Glock y bate con empuje, `debug_*` | Partida de los 3 niveles seguidos | `s5` | 0:45 |
+| 6 🎮 | Final y puntuación | `components/boss.py`, fases TEXT / BOSS_WAIT / BOSS / DEAD, `ScoreKeeper` conectado, `widgets.TextInput`, `scenes/gameover.py`, `scenes/highscores.py` | **`tests/test_smoke.py` en verde**: juego completo | `s6` | 0:40 |
+| 7 🎮 | Pantallas restantes | `ui/hud.py` completo, `scenes/pause.py`, `scenes/settings.py` (+ `apply_settings`), menú completo (Highscores / Ajustes) | Todas las pantallas del GDD; **`uv run pytest` entero en verde** | `s7` | 0:35 |
+| 8 🎮 | Pulido | Temblores, destellos, `+10` flotante, jingles, equilibrado en `config.py` (velocidades, cadencias) | Una partida completa se siente bien | `s8` | 0:25 |
+| 9 | Entrega | Workflow **build** en GitHub (web + Windows/macOS/Linux); probar el HTML servido en local y un ejecutable en una carpeta limpia; capturas; créditos de `ASSETS.md` en la página | Se puede descargar y jugar sin Python | `v1.0` | 0:30 |
 
-```
-main.py                 arranque: pyxel.init(512, 384, fps=30, quit_key=KEY_NONE), Assets, App con escena actual
-game/config.py          números por nivel (tamaño, enemigos, vida, arma, alcance, munición, velocidades)
-game/core.py            App (goto(escena), assets, ajustes, temblor de pantalla), clase base Scene
-game/level.py           laberinto DFS + bucles, esquinas, colocación de objetos, salidas
-game/player.py          movimiento por celdas, vidas, escudo, invencibilidad, inventario
-game/combat.py          hitscan AK/Glock, bate con empuje, efectos
-game/enemies.py         patrulla, persecución BFS, contacto, muerte
-game/boss.py            puertas, texto, aparición de papá, persecución, muerte segura
-game/score.py           fórmula de puntuación del addendum
-game/hud.py             HUD (abajo-izquierda, arriba-derecha, arriba-izquierda)
-game/storage.py         ajustes + highscores en JSON (pyxel.user_data_dir)
-game/scenes/            play.py, menu.py, pause.py, settings.py, highscores.py, gameover.py
-```
+**Estimación realista: 5 h** (4 h 40 min de pasos más las pruebas en paralelo). Optimista: 4 h. Pesimista: 6,5 h.
+Lo más arriesgado es el paso 4 (IA) y el paso 6 (final).
 
-## Hitos (en orden)
+### Puntos de control
 
-| # | Hito | Qué incluye | Se puede probar | Tiempo |
-|---|---|---|---|---|
-| **H0** | Esqueleto | `main.py`, `core.py` (App, Scene, cambio de escena), `config.py`, menú mínimo (Jugar / Salir), escena de juego vacía, ESC vuelve al menú | `uv run main.py` abre el menú y entra en el juego | 0:20 |
-| **H1** | Laberinto y jugador | `level.py` (DFS 25/31/35 + ~10 % de bucles), tiles del nivel con `wall_front`, jugador por celdas con interpolación y WASD, cámara centrada, niebla de radio 10 con borde tramado | Te mueves por un laberinto a oscuras | 0:40 |
-| **H2** | Enemigos y combate | `enemies.py` (4 esquinas, patrulla, persecución BFS ≤ 12 / > 16, `enemy_alert`), contacto = −1 vida + 1 s de invencibilidad con parpadeo, Game Over provisional (vuelta al menú), AK hitscan de 4 celdas con munición, `hit_spark` y `ghost_death` | **Nivel 1 jugable**: encontrar el arma y matar a 4 fantasmas | 0:50 |
-| **H3** | Bucle de 3 niveles | Objetos y munición en packs de 4 (regla del addendum), frutas con Q/E (Platalinterna con minimapa 2 s, Framvida, Nuezcoraza + escudo azul), salidas al limpiar el nivel (`exit_open0..2`), niveles 2 (Glock, 2 celdas, 6 enemigos con 4 de vida) y 3 (bate con empuje de 3, 8 enemigos), vidas que se conservan | Partida de los 3 niveles seguidos | 0:50 |
-| **H4** | Papá y final | `boss.py`: a ≤ 4 celdas de una salida del nivel 3 se cierran las puertas (`gate`), se escribe el texto letra a letra, a los 2 s aparece papá (`boss0/1` a escala 2) con temblor y música `boss`, atraviesa muros, los golpes no le hacen daño, te toca y mueres. `score.py` con la fórmula completa (+100 por llegar). Game Over con nombre y guardado del top 10 en `storage.py` | **Juego completo** de principio a fin | 0:40 |
-| **H5** | Menús y HUD | HUD completo del addendum (frutas + seleccionada, vidas, escudo, arma, balas, nivel, fantasmas restantes, título de la canción, puntos y crono), menú con `logo` (Jugar / Highscores / Ajustes / Salir), pausa con ESC (Continuar / Ajustes / Salir sin guardar), Highscores, Ajustes (volumen música/efectos, pantalla completa, brillo, filtro, escala al reiniciar) | Todas las pantallas del GDD | 0:40 |
-| **H6** | Pulido | Música por escena y jingles, efectos en todos los eventos, temblor al disparar o recibir daño, destello blanco en los fantasmas golpeados, equilibrado en `config.py` (velocidades, cadencias) | Se siente como un juego | 0:30 |
-| **H7** | Entrega | Workflow **build** de GitHub Actions (web + Windows/macOS/Linux), probar el HTML servido en local y un ejecutable en una carpeta limpia, capturas y texto de la entrega con los créditos de `ASSETS.md` | **Entregado** | 0:30 |
+- **2:30 h:** el paso 4 debe estar hecho. Si no, aplica los recortes 1-3.
+- **3:30 h:** el paso 6 debe estar hecho, porque con eso el juego ya está completo. A partir de aquí solo entra lo que quepa antes del paso 9.
+- **El paso 9 no se recorta nunca.** Si el reloj aprieta, se salta directamente del paso que toque al 9.
 
-**Total realista: unas 5 h** (4 h 20 min de hitos más margen para las pruebas de Mario).
-Optimista: 4 h. Pesimista: 6,5 h, sobre todo si se atascan la IA (H2) o la escena final (H4).
+El orden pone el juego completo (paso 6) antes que los menús y el HUD completos (paso 7) a propósito: un juego
+entero con pantallas mínimas vale más que unas pantallas perfectas con el juego a medias.
 
-Puntos de control: a las **2 h** debería estar H2. Si no lo está, aplica los recortes 1-3 ya.
-A las **3,5 h**, H4 (juego completo). A partir de ahí solo se añade lo que quepa antes de H7.
-**H7 nunca se recorta.**
+## Definición de "hecho"
 
-El orden pone el juego completo (H4) antes que los menús bonitos (H5) a propósito:
-si falta tiempo, un juego entero con menús simples puntúa más que unos menús completos con el juego a medias.
+- [ ] `uv run pytest -q` en verde (y el workflow **test** en verde en GitHub)
+- [ ] `uv run main.py` → menú → 3 niveles → papá → Game Over → nombre → highscores, sin errores
+- [ ] Controles del GDD: WASD, Enter o clic, E, Q, ESC
+- [ ] HUD como en `assets/preview/mockup_*.png`
+- [ ] Ajustes que se aplican y se guardan; highscores que se conservan al reiniciar
+- [ ] Build web y ejecutables generados por el workflow **build**, probados en una carpeta limpia
 
-## Lista de recortes (por este orden)
+## Lista de recortes (en este orden)
 
 1. Filtro de pantalla y brillo en ajustes (se quedan volumen y pantalla completa).
 2. Escala de ventana en ajustes.
-3. Minimapa de la Platalinterna → radio de visión 30 durante 2 s.
-4. Animación de apertura de salidas → aparecen abiertas directamente.
-5. Bonus de precisión en la puntuación.
-6. Pulido de H6 más allá de la música y los efectos básicos.
+3. Minimapa de la Platalinterna → radio de visión `VISION_RADIUS_FLASH` durante 2 s.
+4. Animación de apertura de salidas → aparecen abiertas.
+5. Bonus de precisión en la puntuación (ajustar `test_scoring.py` a la vez).
+6. Pulido del paso 8 más allá de la música y los efectos.
 
-Esto no se recorta nunca: los 3 niveles, papá, Game Over con highscore y la web o el ejecutable.
+Esto no se recorta nunca: los 3 niveles, papá, Game Over con highscore, y la web o el ejecutable.
 
-## Prompts para el agente
+## Si algo se rompe
 
-**Primera sesión (H0 + H1 juntos):**
-
-> Lee `AGENTS.md`, `docs/GDD_ADDENDUM.md`, `docs/PLAN.md` y `ASSETS.md`. Implementa los hitos **H0 y H1** del plan
-> con la estructura de ficheros indicada. Usa `assets/loader.py::Assets` para todo lo gráfico y el audio, y
-> `tools/mockup.py` como referencia de laberinto, niebla y HUD. Pon todos los números en `game/config.py`.
-> Comprueba que `uv run main.py` arranca sin errores, haz commit en `main` con el tag `h1` y dime qué tengo que probar.
-
-**Siguientes sesiones (cambia el hito):**
-
-> Sigue `docs/PLAN.md`: implementa el hito **H2** completo. No rompas lo anterior. Mantén los números en `config.py`.
-> Comprueba que arranca, haz commit en `main` con el tag `h2` y dime en 5 líneas qué probar y qué has dejado fuera.
-
-**Si algo se rompe:**
-
-> Al probar H3 pasa esto: <qué ves>. Arréglalo sin tocar lo que no esté relacionado. Si en 20 min no está,
-> vuelve al tag `h2` y propón un recorte.
+- Volver al último tag (`git reset --hard s4`) y aplicar el siguiente recorte antes que perder más de 20 min.
+- Los atajos `DEBUG = True` en `config.py` (F1 limpiar nivel, F2 ir a la salida, F3 +vida) sirven para probar el final sin jugar entero.

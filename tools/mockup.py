@@ -17,7 +17,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from assets.loader import Assets  # noqa: E402
+from game.assets import Assets  # noqa: E402
 
 W, H, T, VIS = 512, 384, 16, 10
 PAL = [int(l, 16) for l in (ROOT / "assets/palette.pyxpal").read_text().split()]

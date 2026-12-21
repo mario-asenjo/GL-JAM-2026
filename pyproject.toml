@@ -8,7 +8,10 @@ dependencies = ["pyxel>=3.0.8,<3.1"]
 
 [dependency-groups]
 # herramientas de assets y empaquetado (uv las instala con `uv sync` por defecto)
-dev = ["pillow>=10", "numpy>=1.26", "pyinstaller>=6.10"]
+dev = ["pillow>=10", "numpy>=1.26", "pyinstaller>=6.10", "pytest>=8"]
 
 [tool.uv]
 package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

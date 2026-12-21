@@ -10,7 +10,7 @@ los niveles y la música están *inspirados* en el ambiente de los clásicos, no
 
 ```python
 import pyxel
-from assets.loader import Assets
+from game.assets import Assets
 
 pyxel.init(512, 384, title="Pac4Dead 67", fps=30, quit_key=pyxel.KEY_NONE)  # ESC lo gestiona el juego
 A = Assets()                       # paleta + pac4dead.pyxres + fuentes + música + efectos

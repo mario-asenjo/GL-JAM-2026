@@ -14,7 +14,7 @@ import pyxel
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from assets.loader import Assets  # noqa: E402
+from game.assets import Assets  # noqa: E402
 
 PAGES = ["player", "player_ak", "player_glock", "player_bat", "ghost", "fruit|weapon|ammo|bullet|muzzle|bat_swing|hit|hud|ui",
          "lvl1", "lvl2", "lvl3", "boss|logo", "AUDIO"]

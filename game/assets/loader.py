@@ -1,7 +1,7 @@
 """Ayudante minimo para usar los assets de Pac4Dead 67 desde pyxel.
 
     import pyxel
-    from assets.loader import Assets
+    from game.assets import Assets
     pyxel.init(512, 384, title="Pac4Dead 67", fps=30, quit_key=pyxel.KEY_NONE)
     A = Assets()                      # carga paleta, bancos, fuentes y audio
     A.blt(x, y, "player_r0")          # dibuja un sprite por nombre
@@ -16,7 +16,8 @@ from pathlib import Path
 
 import pyxel
 
-HERE = Path(__file__).resolve().parent
+# carpeta de datos assets/ en la raiz del repo (o de _MEIPASS en el ejecutable / del .pyxapp)
+ASSETS_DIR = Path(__file__).resolve().parents[2] / "assets"
 
 MUSIC_CH = 0
 SFX_CHANNELS = (1, 2, 3)
@@ -25,7 +26,7 @@ SFX_SLOT0 = 0             # sonidos 0..: efectos MML
 
 
 class Assets:
-    def __init__(self, root: Path = HERE, music_set: str = "original"):
+    def __init__(self, root: Path = ASSETS_DIR, music_set: str = "original"):
         """music_set: "original" (pistas propias) o "cc0" (Juhani Junkala, OpenGameArt)."""
         self.root = root
         self.atlas = json.loads((root / "atlas.json").read_text())["sprites"]
