@@ -23,12 +23,17 @@ from game.core.camera import Shake
 from game.core.scene import SceneManager
 from game.data import storage
 
+# pyxel.init hace os.chdir(carpeta del fichero que lo llama). En el ejecutable de PyInstaller ese
+# fichero es "game\app.py", que no existe en disco -> FileNotFoundError. Llamandolo desde codigo
+# sin carpeta, pyxel se queda en "." (las rutas del juego no dependen del cwd: van con __file__).
+_pyxel_init = eval(compile("lambda *a, **kw: pyxel.init(*a, **kw)", "pyxel_init", "eval"), {"pyxel": pyxel})
+
 
 class App:
     def __init__(self, headless: bool = False):
         self.headless = headless
         scale = storage.load_settings(storage.PRE_INIT_DIR)["display_scale"]
-        pyxel.init(C.SCREEN_W, C.SCREEN_H, title=C.TITLE, fps=C.FPS, quit_key=pyxel.KEY_NONE,
+        _pyxel_init(C.SCREEN_W, C.SCREEN_H, title=C.TITLE, fps=C.FPS, quit_key=pyxel.KEY_NONE,
                    display_scale=scale, headless=headless or None)
         self.settings = storage.load_settings()
         self.assets = Assets(music_set=self.settings["music_set"])
