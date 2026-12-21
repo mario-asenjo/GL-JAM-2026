@@ -1,90 +1,86 @@
-# Pac4Dead 67 — Plan de implementación (2 personas + 2 agentes)
+# Pac4Dead 67 — Plan de implementación (1 persona + su agente)
 
-Objetivo: tener una entrega jugable en **~6 h de reloj**, de las que la última hora es colchón para
-empaquetar y probar. Cada persona trabaja con su agente en **ficheros distintos**. Así los merges no
-chocan. Las reglas están en `AGENTS.md` y las decisiones de diseño en `docs/GDD_ADDENDUM.md`.
+Objetivo: entrega jugable en **~5 h de reloj**. El agente escribe el código. Mario prueba cada hito
+(5-10 min), decide y encarga el siguiente. Todo es secuencial y **cada hito termina con algo que se
+puede jugar**: si el tiempo se acaba, se entrega el último hito que funcione.
 
-## Reparto
+Fuentes de verdad: `AGENTS.md` (reglas), `docs/GDD_ADDENDUM.md` (diseño cerrado), `ASSETS.md` (nombres de assets).
 
-| | **A: Mario, "el mundo y el jugador"** | **B: compañero, "los enemigos y todo lo que rodea al juego"** |
-|---|---|---|
-| Ficheros | `game/level.py`, `game/player.py`, `game/combat.py`, `game/items.py`, `game/fog.py`, `game/scenes/play.py` | `game/enemies.py`, `game/boss.py`, `game/score.py`, `game/hud.py`, `game/scenes/{menu,pause,settings,highscores,gameover}.py`, `game/storage.py` |
-| Contenido | Laberinto DFS, salidas, movimiento por celdas, cámara, niebla, disparo hitscan y bate, armas, munición, frutas (Q/E), escudo, vidas, invencibilidad, paso de nivel, Platalinterna (minimapa) | IA (patrulla, persecución con BFS), aparición en esquinas, muerte de fantasmas, secuencia de papá (texto, temblor, persecución), puntuación, HUD, menús, ajustes, highscores, Game Over con nombre |
+## Cómo trabajar rápido
 
-Los ficheros comunes (`main.py`, `game/config.py`, `game/core.py`) los crea **A en el hito 0** y después
-casi no se tocan. Si hay que cambiarlos, se hace en un PR pequeño y aparte.
+- **Una sesión del agente por hito**, con el prompt de abajo. Al acabar: `uv run main.py`, 5 min de prueba, commit.
+- **Directo a `main`** con commits pequeños, sin ramas ni PRs (no hay nadie con quien chocar). Una etiqueta por hito
+  (`git tag h3`) para volver atrás si algo se rompe.
+- **Todos los números en `game/config.py`.** Equilibrar = editar ese fichero, sin tocar la lógica.
+- Mientras el agente trabaja, Mario prueba el hito anterior o prepara la página de entrega. No hay que esperar mirando.
+- Si un hito pasa de 1,5 veces su tiempo, se aplica el primer recorte de la lista y se sigue.
 
-## Contrato entre los dos (hito 0, lo escribe A en 30 min)
+## Estructura de ficheros
 
-```python
-# game/core.py
-class Scene:                      # todas las pantallas
-    def update(self, app): ...    # app.goto(SceneX(...)) para cambiar de escena
-    def draw(self, app): ...
-
-class Events(list):               # cola de eventos del frame; play.py la vacía al final
-    # ("enemy_killed", ghost) ("shot", hit: bool) ("player_hit", blocked: bool)
-    # ("pickup", kind) ("level_cleared",) ("near_exit_final",) ("player_dead",)
-    ...
-
-# game/level.py (A) — lo que necesita B
-class Level:
-    n: int; size: int; grid: list[list[int]]   # 1 = muro
-    def is_wall(self, x, y) -> bool: ...
-    def neighbors(self, x, y) -> list[tuple[int, int]]: ...
-    corners: list[tuple[int, int]]             # celdas de aparición
-    exits: list[tuple[int, int]]               # vacía hasta limpiar el nivel
-
-# game/enemies.py (B) — lo que usa A
-class Ghost:
-    x: int; y: int; hp: int; color: str
-    def damage(self, n: int, knockback: tuple[int, int] | None = None): ...
-class Enemies:
-    def __init__(self, level, count, hp): ...
-    def update(self, level, player, events): ...
-    def draw(self, A, cam_x, cam_y, visible): ...
-    def at(self, x, y) -> Ghost | None: ...
-    alive: list[Ghost]
+```
+main.py                 arranque: pyxel.init(512, 384, fps=30, quit_key=KEY_NONE), Assets, App con escena actual
+game/config.py          números por nivel (tamaño, enemigos, vida, arma, alcance, munición, velocidades)
+game/core.py            App (goto(escena), assets, ajustes, temblor de pantalla), clase base Scene
+game/level.py           laberinto DFS + bucles, esquinas, colocación de objetos, salidas
+game/player.py          movimiento por celdas, vidas, escudo, invencibilidad, inventario
+game/combat.py          hitscan AK/Glock, bate con empuje, efectos
+game/enemies.py         patrulla, persecución BFS, contacto, muerte
+game/boss.py            puertas, texto, aparición de papá, persecución, muerte segura
+game/score.py           fórmula de puntuación del addendum
+game/hud.py             HUD (abajo-izquierda, arriba-derecha, arriba-izquierda)
+game/storage.py         ajustes + highscores en JSON (pyxel.user_data_dir)
+game/scenes/            play.py, menu.py, pause.py, settings.py, highscores.py, gameover.py
 ```
 
-`game/config.py` tiene los números de cada nivel (tamaño, enemigos, vida, arma, alcance, munición y
-velocidades), sacados del addendum. Ajustar dificultad = tocar solo este fichero.
+## Hitos (en orden)
 
-## Hitos
+| # | Hito | Qué incluye | Se puede probar | Tiempo |
+|---|---|---|---|---|
+| **H0** | Esqueleto | `main.py`, `core.py` (App, Scene, cambio de escena), `config.py`, menú mínimo (Jugar / Salir), escena de juego vacía, ESC vuelve al menú | `uv run main.py` abre el menú y entra en el juego | 0:20 |
+| **H1** | Laberinto y jugador | `level.py` (DFS 25/31/35 + ~10 % de bucles), tiles del nivel con `wall_front`, jugador por celdas con interpolación y WASD, cámara centrada, niebla de radio 10 con borde tramado | Te mueves por un laberinto a oscuras | 0:40 |
+| **H2** | Enemigos y combate | `enemies.py` (4 esquinas, patrulla, persecución BFS ≤ 12 / > 16, `enemy_alert`), contacto = −1 vida + 1 s de invencibilidad con parpadeo, Game Over provisional (vuelta al menú), AK hitscan de 4 celdas con munición, `hit_spark` y `ghost_death` | **Nivel 1 jugable**: encontrar el arma y matar a 4 fantasmas | 0:50 |
+| **H3** | Bucle de 3 niveles | Objetos y munición en packs de 4 (regla del addendum), frutas con Q/E (Platalinterna con minimapa 2 s, Framvida, Nuezcoraza + escudo azul), salidas al limpiar el nivel (`exit_open0..2`), niveles 2 (Glock, 2 celdas, 6 enemigos con 4 de vida) y 3 (bate con empuje de 3, 8 enemigos), vidas que se conservan | Partida de los 3 niveles seguidos | 0:50 |
+| **H4** | Papá y final | `boss.py`: a ≤ 4 celdas de una salida del nivel 3 se cierran las puertas (`gate`), se escribe el texto letra a letra, a los 2 s aparece papá (`boss0/1` a escala 2) con temblor y música `boss`, atraviesa muros, los golpes no le hacen daño, te toca y mueres. `score.py` con la fórmula completa (+100 por llegar). Game Over con nombre y guardado del top 10 en `storage.py` | **Juego completo** de principio a fin | 0:40 |
+| **H5** | Menús y HUD | HUD completo del addendum (frutas + seleccionada, vidas, escudo, arma, balas, nivel, fantasmas restantes, título de la canción, puntos y crono), menú con `logo` (Jugar / Highscores / Ajustes / Salir), pausa con ESC (Continuar / Ajustes / Salir sin guardar), Highscores, Ajustes (volumen música/efectos, pantalla completa, brillo, filtro, escala al reiniciar) | Todas las pantallas del GDD | 0:40 |
+| **H6** | Pulido | Música por escena y jingles, efectos en todos los eventos, temblor al disparar o recibir daño, destello blanco en los fantasmas golpeados, equilibrado en `config.py` (velocidades, cadencias) | Se siente como un juego | 0:30 |
+| **H7** | Entrega | Workflow **build** de GitHub Actions (web + Windows/macOS/Linux), probar el HTML servido en local y un ejecutable en una carpeta limpia, capturas y texto de la entrega con los créditos de `ASSETS.md` | **Entregado** | 0:30 |
 
-| Hora | A (Mario) | B (compañero) | Al acabar |
-|---|---|---|---|
-| **0:00–0:30** · H0 | `main.py`, `core.py`, `config.py`, stub de `Level` con un mapa fijo, PR a `main` | Lee los docs, abre `tools/gallery.py`, empieza `menu.py` (ya puede usar `Assets`) | Los dos parten del mismo `main` |
-| **0:30–2:00** · H1 | Laberinto real, jugador por celdas, cámara, niebla, disparo AK hitscan | `Enemies`: patrulla, persecución BFS, contacto, muerte; `hud.py` con datos falsos | — |
-| **2:00–2:30** · Integración 1 | Merge de los dos PRs y prueba juntos | ídem | **Nivel 1 jugable**: matar a 4 fantasmas y ver las salidas |
-| **2:30–4:00** · H2 | Objetos y munición, frutas Q/E + escudo, vidas e invencibilidad, salidas → niveles 2 y 3, Glock, bate con empuje, minimapa | `score.py` + eventos, `boss.py` (puertas, texto, temblor, papá), `gameover` con nombre + `highscores` + `storage`, `pause`, `settings` | — |
-| **4:00–4:30** · Integración 2 | Merge, partida completa de principio a fin | ídem | **Juego completo**: menú → 3 niveles → papá → Game Over → highscore |
-| **4:30–5:15** · Pulido | Sensación de juego: parpadeo al recibir daño, temblor al disparar, chispas, equilibrar `config.py` | Música por escena, efectos en todos los eventos, ajustes aplicados de verdad | Congelación de funciones |
-| **5:15–6:00** · Entrega | Workflow **build** (web + ejecutables) y prueba en carpeta limpia | Capturas, texto de la entrega y créditos (`ASSETS.md`) | **Entregado** |
+**Total realista: unas 5 h** (4 h 20 min de hitos más margen para las pruebas de Mario).
+Optimista: 4 h. Pesimista: 6,5 h, sobre todo si se atascan la IA (H2) o la escena final (H4).
 
-Rama por persona (`a/...`, `b/...`) y un PR por hito. Así cada uno integra cuando le toca y nunca se trabaja directamente en `main`.
+Puntos de control: a las **2 h** debería estar H2. Si no lo está, aplica los recortes 1-3 ya.
+A las **3,5 h**, H4 (juego completo). A partir de ahí solo se añade lo que quepa antes de H7.
+**H7 nunca se recorta.**
 
-## Estimación
+El orden pone el juego completo (H4) antes que los menús bonitos (H5) a propósito:
+si falta tiempo, un juego entero con menús simples puntúa más que unos menús completos con el juego a medias.
 
-- **Realista: 6 h** con los agentes (unas 4,5 h de construir, 0,75 h de pulir y 0,75 h de entregar).
-- **Optimista: 4,5 h**, si las integraciones salen a la primera.
-- **Pesimista: 8 h**: suele pasar si se atasca la IA de los fantasmas o la escena final. Para no llegar ahí, mira la lista de recortes.
-
-Lo que más tiempo ahorra es que el contrato del hito 0 quede cerrado antes de separarse.
-Lo que más riesgo tiene es la **integración 1**: hay que llegar a ella antes de 2:30 aunque falten cosas.
-
-## Lista de recortes (en este orden, si a las 4:00 no está el juego completo)
+## Lista de recortes (por este orden)
 
 1. Filtro de pantalla y brillo en ajustes (se quedan volumen y pantalla completa).
-2. Minimapa de la Platalinterna → se sustituye por subir el radio de visión a 30 durante 2 s.
-3. Animación de apertura de salidas (`exit_open0..2`) → la salida aparece abierta directamente.
-4. Escala de ventana en ajustes.
+2. Escala de ventana en ajustes.
+3. Minimapa de la Platalinterna → radio de visión 30 durante 2 s.
+4. Animación de apertura de salidas → aparecen abiertas directamente.
 5. Bonus de precisión en la puntuación.
+6. Pulido de H6 más allá de la música y los efectos básicos.
 
-Esto no se recorta nunca: los 3 niveles, papá, Game Over con highscore y el ejecutable o la web.
+Esto no se recorta nunca: los 3 niveles, papá, Game Over con highscore y la web o el ejecutable.
 
-## Cómo pedírselo a cada agente
+## Prompts para el agente
 
-> Lee `AGENTS.md`, `docs/GDD_ADDENDUM.md` y `docs/PLAN.md`. Soy la persona **A** (o **B**). Implementa
-> el hito **H1** de mi columna, solo en mis ficheros y respetando el contrato de `game/core.py`.
-> Haz commits pequeños en la rama `a/h1` y abre un PR a `main` cuando el hito funcione con `uv run main.py`.
+**Primera sesión (H0 + H1 juntos):**
+
+> Lee `AGENTS.md`, `docs/GDD_ADDENDUM.md`, `docs/PLAN.md` y `ASSETS.md`. Implementa los hitos **H0 y H1** del plan
+> con la estructura de ficheros indicada. Usa `assets/loader.py::Assets` para todo lo gráfico y el audio, y
+> `tools/mockup.py` como referencia de laberinto, niebla y HUD. Pon todos los números en `game/config.py`.
+> Comprueba que `uv run main.py` arranca sin errores, haz commit en `main` con el tag `h1` y dime qué tengo que probar.
+
+**Siguientes sesiones (cambia el hito):**
+
+> Sigue `docs/PLAN.md`: implementa el hito **H2** completo. No rompas lo anterior. Mantén los números en `config.py`.
+> Comprueba que arranca, haz commit en `main` con el tag `h2` y dime en 5 líneas qué probar y qué has dejado fuera.
+
+**Si algo se rompe:**
+
+> Al probar H3 pasa esto: <qué ves>. Arréglalo sin tocar lo que no esté relacionado. Si en 20 min no está,
+> vuelve al tag `h2` y propón un recorte.

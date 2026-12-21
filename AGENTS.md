@@ -7,7 +7,7 @@ usa `game-jam`, `procedural-gen`, `game-ai`, `game-feel`, `game-ui-ux`, `audio-d
 ## Proyecto
 - Juego de la GlitchLabs Game Jam 2026 en **pyxel 3.0.x** con Python ≥ 3.11, gestionado con **uv**.
 - GDD original: lo tiene el equipo. Decisiones que faltaban: `docs/GDD_ADDENDUM.md` (manda sobre suposiciones).
-- Plan, reparto A/B y contrato entre módulos: `docs/PLAN.md`. Toca solo los ficheros de tu columna.
+- Plan por hitos (una persona + su agente): `docs/PLAN.md`. Implementa solo el hito que se pida.
 - Assets: `ASSETS.md` (catálogo de nombres). Cárgalos SIEMPRE con `assets/loader.py::Assets`.
 
 ## Reglas
@@ -18,7 +18,7 @@ usa `game-jam`, `procedural-gen`, `game-ai`, `game-feel`, `game-ui-ux`, `audio-d
 - Audio: música por canal 0 (`Assets.play_music`), efectos por canales 1-3 (`Assets.sfx`).
 - Nada de sprites, música o sonidos con copyright de juegos comerciales.
 - Rutas de ficheros siempre relativas a `Path(__file__)` (el ejecutable de PyInstaller y la web lo necesitan).
-- Commits pequeños y a menudo, en ramas propias; integrar en `main` con PR para no pisarse entre los dos.
+- Commits pequeños y a menudo directamente en `main`, con un tag por hito (`h1`, `h2`…).
 
 ## Comandos
 ```bash
