@@ -77,6 +77,7 @@ BOSS_TEXT = "¿Pensabas que podías escapar de papá...?"
 BOSS_TEXT_CPS = 20              # caracteres/s
 BOSS_DELAY_SEC = 2.0            # desde que termina el texto
 BOSS_SPEED = 2.0                # celdas/s, atraviesa muros
+BOSS_ACCEL = 0.35               # celdas/s cada segundo: acaba alcanzando al jugador
 BOSS_SCALE = 2.0
 SHAKE_BOSS = 4                  # px
 SHAKE_HIT = 2
@@ -98,6 +99,7 @@ DEFAULT_SETTINGS = {
     "brightness": 1.0,          # 0.5 .. 1.5
     "screen_mode": 0,           # 0 nitido, 1 suave, 2 retro
     "display_scale": 2,         # 1..4, se aplica al reiniciar
-    "music_set": "original",    # "original" | "cc0"
+    "music_set": "cc0",         # "original" | "cc0"
+    "shake": True,              # temblores de pantalla (accesibilidad)
 }
 SAVE_VENDOR, SAVE_APP = "GlitchLabs", "Pac4Dead67"

@@ -25,23 +25,35 @@ class SceneManager:
     """goto(s) reemplaza toda la pila; push(s) apila (pausa, ajustes desde pausa); pop() vuelve."""
 
     def __init__(self, app):
-        raise NotImplementedError
+        self.app = app
+        self.stack: list[Scene] = []
 
     @property
     def current(self) -> Scene:
-        raise NotImplementedError
+        return self.stack[-1]
 
     def goto(self, scene: Scene) -> None:
-        raise NotImplementedError
+        while self.stack:
+            self.stack.pop().exit()
+        self.stack.append(scene)
+        scene.enter()
 
     def push(self, scene: Scene) -> None:
-        raise NotImplementedError
+        self.stack.append(scene)
+        scene.enter()
 
     def pop(self) -> None:
-        raise NotImplementedError
+        self.stack.pop().exit()
+        if self.stack:
+            self.stack[-1].enter()
 
     def update(self) -> None:
-        raise NotImplementedError
+        if self.stack:
+            self.current.update()
 
     def draw(self) -> None:
-        raise NotImplementedError
+        i = len(self.stack) - 1
+        while i > 0 and self.stack[i].draws_below:
+            i -= 1
+        for s in self.stack[i:]:
+            s.draw()

@@ -14,6 +14,11 @@ from pathlib import Path
 from game import config as C
 
 
+# shortcut: la ruta que usa pyxel.user_data_dir en escritorio, para leer la escala ANTES de pyxel.init;
+# si pyxel cambia esa ruta, la escala vuelve a la de por defecto (el resto de ajustes no se ve afectado).
+PRE_INIT_DIR = Path.home() / ".pyxel" / C.SAVE_VENDOR.lower() / C.SAVE_APP.lower()
+
+
 def data_dir() -> Path:
     import pyxel  # solo aqui: el resto del modulo se testea sin pyxel
     return Path(pyxel.user_data_dir(C.SAVE_VENDOR, C.SAVE_APP))
