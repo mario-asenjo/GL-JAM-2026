@@ -68,8 +68,8 @@ AMMO_PACK = 4
 
 LEVELS = [
     LevelCfg(1, 25, 4, 2, "ak", 4, 6.0, 1, 0, 3.0, 3.8, ("platalinterna", "framvida"), "level1"),
-    LevelCfg(2, 31, 6, 4, "glock", 2, 3.5, 1, 0, 3.0, 4.2, ("platalinterna", "framvida", "nuezcoraza"), "level2"),
-    LevelCfg(3, 35, 8, 4, "bat", 1, 2.2, 1, 3, 3.0, 4.6, ("platalinterna", "framvida"), "level3"),
+    LevelCfg(2, 31, 6, 2, "glock", 2, 3.5, 1, 0, 3.0, 4.2, ("platalinterna", "framvida", "nuezcoraza"), "level2"),
+    LevelCfg(3, 35, 8, 1, "bat", 1, 2.2, 1, 3, 3.0, 4.6, ("platalinterna", "framvida"), "level3"),
 ]
 
 # --- salidas y final ------------------------------------------------------

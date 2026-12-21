@@ -10,12 +10,12 @@ def test_level_numbers():
     assert [l.size for l in C.LEVELS] == [25, 31, 35]
     assert all(l.size % 2 == 1 for l in C.LEVELS)
     assert [l.enemies for l in C.LEVELS] == [4, 6, 8]
-    assert [l.enemy_hp for l in C.LEVELS] == [2, 4, 4]
+    assert [l.enemy_hp for l in C.LEVELS] == [2, 2, 1]
     assert [l.weapon for l in C.LEVELS] == ["ak", "glock", "bat"]
     assert [l.weapon_range for l in C.LEVELS] == [4, 2, 1]
     l1, l2, l3 = C.LEVELS
     assert (l1.ammo_in_weapon, l1.ammo_packs) == (8, 2)
-    assert (l2.ammo_in_weapon, l2.ammo_packs) == (24, 6)
+    assert (l2.ammo_in_weapon, l2.ammo_packs) == (12, 3)
     assert (l3.ammo_in_weapon, l3.ammo_packs) == (0, 0)
     assert "nuezcoraza" in l2.fruits and "nuezcoraza" not in l1.fruits + l3.fruits
 

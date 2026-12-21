@@ -27,9 +27,9 @@ La música queda con las dos opciones (propia y CC0) hasta que se elija: `Assets
 | Disparo | *Hitscan* en línea recta por la fila/columna: alcance 4 celdas (AK), 2 (Glock). Se para en el primer muro o fantasma. Se dibuja una bala rápida solo como efecto |
 | Cadencia | AK 4 disparos/s, Glock 2/s, bate 1,5 golpes/s |
 | Bate | Golpea la celda contigua; empuja al fantasma 3 celdas hacia atrás (se para si choca con un muro) y lo aturde 0,5 s |
-| Vida enemigos | Nivel 1: 2 · Nivel 2: 4 · Nivel 3: 4 (GDD) |
+| Vida enemigos ✅ | Nivel 1: 2 · Nivel 2: 2 · Nivel 3: 1 (cambiado tras probarlo: Glock 2 tiros, bate 1 golpe) |
 | Nº de enemigos | Nivel 1: 4 · Nivel 2: 6 · Nivel 3: 8 ✅ |
-| Munición | El ejemplo del GDD dice: arma con **las balas justas** para matar a todos y **otras tantas** repartidas en packs de 4. Nivel 1: 4×2 = 8 en el arma + 2 packs. Nivel 2: 6×4 = 24 en el arma + 6 packs |
+| Munición | El ejemplo del GDD dice: arma con **las balas justas** para matar a todos y **otras tantas** repartidas en packs de 4. Nivel 1: 4×2 = 8 en el arma + 2 packs. Nivel 2: 6×2 = 12 en el arma + 3 packs |
 | Contacto fantasma | −1 vida, 1 s de invencibilidad (parpadeo) y el fantasma se queda quieto 1 s |
 
 ## 3. Enemigos
