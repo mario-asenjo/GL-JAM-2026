@@ -59,6 +59,17 @@ JINGLES = {
     ]),
 }
 
+# Alternativa CC0 (OpenGameArt, Juhani Junkala). Ficheros ya convertidos en assets/audio/music_cc0/.
+# Fuentes: https://opengameart.org/content/5-chiptunes-action y https://opengameart.org/content/boss-battle-music
+CC0_TRACKS = {
+    "menu": ("Juhani Junkala - Title Screen", True),
+    "level1": ("Juhani Junkala - Level 1", True),
+    "level2": ("Juhani Junkala - Level 2", True),
+    "level3": ("Juhani Junkala - Level 3", True),
+    "boss": ("Juhani Junkala - Epic Boss Battle", True),
+    "game_over": ("Juhani Junkala - Ending", False),
+}
+
 # Efectos (un canal cada uno). Formato MML de pyxel 3.
 SFX = {
     "shoot_ak": "T240 Q100 @3 V120 L64 O6 C O5 G O4 C",
@@ -154,7 +165,9 @@ def main():
         print("AVISO: sin ffmpeg no se generan los .ogg (solo audio.json)")
     music = render_tracks(tmp, ffmpeg)
     sfx = render_sfx()
-    (OUT / "audio.json").write_text(json.dumps({"music": music, "sfx": sfx}, indent=1, ensure_ascii=False))
+    cc0 = {k: {"title": t, "file": f"music_cc0/{k}.ogg", "loop": lp, "license": "CC0"}
+           for k, (t, lp) in CC0_TRACKS.items() if (OUT / "music_cc0" / f"{k}.ogg").exists()}
+    (OUT / "audio.json").write_text(json.dumps({"music": music, "music_cc0": cc0, "sfx": sfx}, indent=1, ensure_ascii=False))
     shutil.rmtree(tmp, ignore_errors=True)
     print(f"{len(music)} pistas, {len(sfx)} efectos -> {OUT}")
 

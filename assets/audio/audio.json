@@ -188,6 +188,44 @@
    ]
   }
  },
+ "music_cc0": {
+  "menu": {
+   "title": "Juhani Junkala - Title Screen",
+   "file": "music_cc0/menu.ogg",
+   "loop": true,
+   "license": "CC0"
+  },
+  "level1": {
+   "title": "Juhani Junkala - Level 1",
+   "file": "music_cc0/level1.ogg",
+   "loop": true,
+   "license": "CC0"
+  },
+  "level2": {
+   "title": "Juhani Junkala - Level 2",
+   "file": "music_cc0/level2.ogg",
+   "loop": true,
+   "license": "CC0"
+  },
+  "level3": {
+   "title": "Juhani Junkala - Level 3",
+   "file": "music_cc0/level3.ogg",
+   "loop": true,
+   "license": "CC0"
+  },
+  "boss": {
+   "title": "Juhani Junkala - Epic Boss Battle",
+   "file": "music_cc0/boss.ogg",
+   "loop": true,
+   "license": "CC0"
+  },
+  "game_over": {
+   "title": "Juhani Junkala - Ending",
+   "file": "music_cc0/game_over.ogg",
+   "loop": false,
+   "license": "CC0"
+  }
+ },
  "sfx": {
   "shoot_ak": {
    "mml": "T240 Q100 @3 V120 L64 O6 C O5 G O4 C",

@@ -25,7 +25,8 @@ SFX_SLOT0 = 0             # sonidos 0..: efectos MML
 
 
 class Assets:
-    def __init__(self, root: Path = HERE):
+    def __init__(self, root: Path = HERE, music_set: str = "original"):
+        """music_set: "original" (pistas propias) o "cc0" (Juhani Junkala, OpenGameArt)."""
         self.root = root
         self.atlas = json.loads((root / "atlas.json").read_text())["sprites"]
         pyxel.load_pal(str(root / "palette.pyxpal"))
@@ -33,7 +34,9 @@ class Assets:
         self.font = pyxel.Font(str(root / "fonts" / "PixelMplus10-Regular.ttf"), 10)
         self.font_big = pyxel.Font(str(root / "fonts" / "PixelMplus12-Regular.ttf"), 12)
         audio = json.loads((root / "audio" / "audio.json").read_text(encoding="utf-8"))
-        self.music_meta = audio["music"]
+        self.music_meta = dict(audio["music"])
+        if music_set == "cc0":
+            self.music_meta.update(audio.get("music_cc0", {}))
         self.music_slot = {}
         for i, (mid, m) in enumerate(self.music_meta.items()):
             slot = MUSIC_SLOT0 + i

@@ -85,6 +85,21 @@ no se puede meter en una entrega pública. Las pistas están compuestas con el g
 (`pyxel.gen_bgm`) más jingles escritos a mano. Para cambiar una pista, edita `GEN_TRACKS` o `JINGLES`
 en `tools/build_audio.py` (preset, semilla…) y regenera.
 
+### Alternativa: música pública CC0 (OpenGameArt)
+
+`Assets(music_set="cc0")` cambia la música por pistas de **Juhani Junkala**, con licencia CC0 (se pueden usar
+para cualquier cosa y no hace falta citarlas, aunque lo citamos). Los ids son los mismos y el HUD muestra el
+nombre real de la pista. Los efectos no cambian.
+
+| id | Pista CC0 | Fuente |
+|---|---|---|
+| `menu` | Title Screen | [5 Chiptunes (Action)](https://opengameart.org/content/5-chiptunes-action) |
+| `level1` / `level2` / `level3` | Level 1 / Level 2 / Level 3 | ídem |
+| `game_over` | Ending | ídem |
+| `boss` | Epic Boss Battle (bucle perfecto) | [Boss Battle Music](https://opengameart.org/content/boss-battle-music) |
+
+Pixabay bloquea las descargas automáticas, así que de ahí no se ha bajado nada.
+
 ## Regenerar
 
 ```bash
@@ -105,5 +120,6 @@ Para retocar un sprite a mano: edita el ASCII o la función en `tools/build_asse
 |---|---|---|
 | Sprites, tiles, boss, logo, HUD | Originales, generados por `tools/build_assets.py` (hechos con IA, Claude) | del equipo |
 | Música y efectos | Originales: `pyxel.gen_bgm` + MML a mano en `tools/build_audio.py` (hechos con IA, Claude) | del equipo |
+| `assets/audio/music_cc0/*.ogg` | Juhani Junkala vía OpenGameArt (convertidos a OGG mono 22 kHz) | CC0 (`assets/audio/music_cc0/LICENSE_CC0_Juhani_Junkala.txt`) |
 | `assets/fonts/PixelMplus*.ttf` | PixelMplus (itouhiro), basada en M+ FONTS | M+ FONT LICENSE, uso libre (`assets/fonts/LICENSE_PixelMplus_M+FONT.txt`) |
 | Motor | [pyxel](https://github.com/kitao/pyxel) 3.0.8 | MIT |
