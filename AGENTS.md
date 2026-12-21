@@ -7,6 +7,7 @@ usa `game-jam`, `procedural-gen`, `game-ai`, `game-feel`, `game-ui-ux`, `audio-d
 ## Proyecto
 - Juego de la GlitchLabs Game Jam 2026 en **pyxel 3.0.x** con Python ≥ 3.11, gestionado con **uv**.
 - GDD original: lo tiene el equipo. Decisiones que faltaban: `docs/GDD_ADDENDUM.md` (manda sobre suposiciones).
+- Plan, reparto A/B y contrato entre módulos: `docs/PLAN.md`. Toca solo los ficheros de tu columna.
 - Assets: `ASSETS.md` (catálogo de nombres). Cárgalos SIEMPRE con `assets/loader.py::Assets`.
 
 ## Reglas

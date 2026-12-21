@@ -1,8 +1,11 @@
 # Pac4Dead 67 — Puntos sueltos del GDD (propuesta)
 
-Cosas que el GDD no fija y que hay que decidir para implementar rápido. Cada punto trae una
-**propuesta por defecto**: si nadie dice lo contrario, se implementa así. Las marcadas con ❓
-conviene confirmarlas antes de empezar.
+Cosas que el GDD no fija. **Estado: cerrado (21-12-2026).** Mario confirmó los puntos que estaban
+abiertos (✅). Lo demás es la propuesta por defecto y se implementa así.
+
+Decisiones confirmadas: mapas 25/31/35 con DFS · enemigos 4/6/8 · Q cambia de fruta y E la usa ·
++100 por llegar a papá · ajustes con escala al reiniciar, pantalla completa/ventana, brillo, volumen y filtro.
+La música queda con las dos opciones (propia y CC0) hasta que se elija: `Assets(music_set=...)`.
 
 ## 1. Técnico
 
@@ -11,7 +14,7 @@ conviene confirmarlas antes de empezar.
 | Resolución | 512x384 lógica, 30 fps, `display_scale` automático (≈ x2) |
 | Celda | 16 px. Mapa centrado en el jugador (cámara le sigue celda a celda con interpolación) |
 | ESC | `pyxel.init(..., quit_key=pyxel.KEY_NONE)`: ESC abre el menú de pausa, no cierra el juego |
-| Tamaños de mapa | El laberinto por DFS necesita lados **impares**: 25x25, **31x31** (en vez de 30) y 35x35 ❓ |
+| Tamaños de mapa | El laberinto por DFS necesita lados **impares**: 25x25, **31x31** (en vez de 30) y 35x35 ✅ |
 | Generación | *Recursive backtracker* iterativo (DFS con pila) + quitar ~10 % de muros sueltos para crear bucles (sin bucles los fantasmas te encierran en callejones). 35x35 se genera en < 5 ms. Hay una implementación de 25 líneas en `tools/mockup.py::maze` |
 | Visión | Círculo de radio 10 celdas (distancia euclídea) con borde tramado (`pyxel.dither`). Las paredes NO tapan la visión (sin raycast, por tiempo) |
 | Movimiento | Por celdas con interpolación. Jugador 6 celdas/s, fantasma patrullando 3 celdas/s, persiguiendo 4,5 (sube 0,5 por nivel) |
@@ -25,8 +28,8 @@ conviene confirmarlas antes de empezar.
 | Cadencia | AK 4 disparos/s, Glock 2/s, bate 1,5 golpes/s |
 | Bate | Golpea la celda contigua; empuja al fantasma 3 celdas hacia atrás (se para si choca con un muro) y lo aturde 0,5 s |
 | Vida enemigos | Nivel 1: 2 · Nivel 2: 4 · Nivel 3: 4 (GDD) |
-| Nº de enemigos | Nivel 1: 4 · Nivel 2: 6 · Nivel 3: 8 ❓ |
-| Munición ❓ | El ejemplo del GDD dice: arma con **las balas justas** para matar a todos y **otras tantas** repartidas en packs de 4. Nivel 1: 4×2 = 8 en el arma + 2 packs. Nivel 2: 6×4 = 24 en el arma + 6 packs |
+| Nº de enemigos | Nivel 1: 4 · Nivel 2: 6 · Nivel 3: 8 ✅ |
+| Munición | El ejemplo del GDD dice: arma con **las balas justas** para matar a todos y **otras tantas** repartidas en packs de 4. Nivel 1: 4×2 = 8 en el arma + 2 packs. Nivel 2: 6×4 = 24 en el arma + 6 packs |
 | Contacto fantasma | −1 vida, 1 s de invencibilidad (parpadeo) y el fantasma se queda quieto 1 s |
 
 ## 3. Enemigos
@@ -42,7 +45,7 @@ conviene confirmarlas antes de empezar.
 | Tema | Propuesta |
 |---|---|
 | Colocación | Aleatoria en celdas de suelo. El arma, a más de la mitad de la distancia máxima (BFS) desde la salida del jugador. Nada en las esquinas de aparición |
-| Inventario de frutas ❓ | Solo hay una tecla (E). Propuesta: **Q cambia la fruta seleccionada** y E la usa. Alternativa sin tecla nueva: E usa la última que cogiste |
+| Inventario de frutas ✅ | **Q cambia la fruta seleccionada** y E la usa |
 | Platalinterna | Durante 2 s se muestra un minimapa del nivel entero (8 px por celda: 35x35 = 280 px, cabe), con jugador, fantasmas y objetos |
 | Framvida | +1 vida hasta el máximo de 3. Si tienes la vida llena, no se gasta |
 | Nuezcoraza | Solo en el nivel 2. El escudo dura hasta que absorbe 1 golpe y se mantiene entre niveles. Bloquear no cuenta como hit para la puntuación |
@@ -57,7 +60,7 @@ conviene confirmarlas antes de empezar.
   aparece papá (`boss_reveal` + `boss_roar` + temblor de pantalla con `pyxel.camera`) y suena `boss`.
   Papá avanza hacia el jugador atravesando muros; los golpes le hacen `hit_spark` pero no le hacen daño.
   Al tocarte: muerte → Game Over con nombre.
-- ❓ Llegar a papá es el "final verdadero": propuesta de **+100 puntos** por llegar.
+- ✅ Llegar a papá es el "final verdadero": **+100 puntos**.
 
 ## 6. Puntuación (fórmula concreta)
 
@@ -78,7 +81,7 @@ Total = suma de niveles + 100 si llegas a papá − 5 × golpes recibidos (los b
 |---|---|
 | Menú principal | Logo (`logo`) + Jugar / Highscores / Ajustes / Salir. W/S o ratón, Enter/clic para elegir |
 | Pausa (ESC) | Continuar / Ajustes / Salir al menú. Salir así no guarda puntuación |
-| Ajustes ❓ | pyxel no deja cambiar el tamaño de ventana en marcha ni tiene modo *borderless*. Propuesta: **Escala** x1-x4 (se aplica al reiniciar, guardada en ajustes), **Pantalla completa / Ventana** (`pyxel.fullscreen`), **Brillo** (se reescala `pyxel.colors` en caliente), **Volumen** música y efectos (`Assets.set_volume`), **Filtro** nítido/suave/retro (`pyxel.screen_mode`) |
+| Ajustes ✅ | pyxel no deja cambiar el tamaño de ventana en marcha ni tiene modo *borderless*. Propuesta: **Escala** x1-x4 (se aplica al reiniciar, guardada en ajustes), **Pantalla completa / Ventana** (`pyxel.fullscreen`), **Brillo** (se reescala `pyxel.colors` en caliente), **Volumen** música y efectos (`Assets.set_volume`), **Filtro** nítido/suave/retro (`pyxel.screen_mode`) |
 | Highscores | Top 10 en JSON en `pyxel.user_data_dir("GlitchLabs", "Pac4Dead67")/highscores.json` (en la web, `localStorage` vía el mismo API) |
 | Game Over | Texto + caja para nombre (3-10 caracteres A-Z/0-9, `pyxel.input_text` o teclas). Enter guarda, ESC vuelve sin guardar |
 

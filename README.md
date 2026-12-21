@@ -14,12 +14,13 @@ uv run tools/gallery.py    # visor de assets (A/D páginas, W/S + ENTER audio)
 uv run main.py             # el juego (cuando exista)
 ```
 
-Controles: **WASD** moverse · **Enter / clic izquierdo** disparar o batear · **E** usar fruta · **ESC** pausa.
+Controles: **WASD** moverse · **Enter / clic izquierdo** disparar o batear · **Q** cambiar fruta · **E** usar fruta · **ESC** pausa.
 
 ## Documentación
 
 - [`ASSETS.md`](ASSETS.md): catálogo de sprites, música y efectos, y cómo usarlos.
 - [`docs/GDD_ADDENDUM.md`](docs/GDD_ADDENDUM.md): decisiones que faltaban en el GDD (combate, IA, puntuación, escenas, empaquetado).
+- [`docs/PLAN.md`](docs/PLAN.md): reparto entre los dos, hitos y estimación.
 - [`AGENTS.md`](AGENTS.md): reglas para los agentes de IA del equipo.
 
 ## Empaquetado
